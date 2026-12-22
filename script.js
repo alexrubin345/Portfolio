@@ -79,6 +79,58 @@ document.querySelectorAll('[data-carousel]').forEach((carousel) => {
 });
 
 // ---------------------------------------------------------
+// Blueprint image lightbox
+// ---------------------------------------------------------
+const blueprintLightbox = document.getElementById('blueprintLightbox');
+if (blueprintLightbox) {
+  const lightboxImage = document.getElementById('blueprintLightboxImage');
+  const closeButton = blueprintLightbox.querySelector('.lightbox-close');
+  let previouslyFocusedElement;
+
+  function closeBlueprintLightbox() {
+    blueprintLightbox.classList.remove('active');
+    blueprintLightbox.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    lightboxImage.removeAttribute('src');
+    previouslyFocusedElement?.focus();
+  }
+
+  document.querySelectorAll('.blueprint-image').forEach((image) => {
+    image.setAttribute('role', 'button');
+    image.setAttribute('tabindex', '0');
+    image.setAttribute('aria-haspopup', 'dialog');
+
+    function openBlueprintLightbox() {
+      previouslyFocusedElement = image;
+      lightboxImage.src = image.currentSrc || image.src;
+      lightboxImage.alt = image.alt;
+      blueprintLightbox.classList.add('active');
+      blueprintLightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      closeButton.focus();
+    }
+
+    image.addEventListener('click', openBlueprintLightbox);
+    image.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openBlueprintLightbox();
+      }
+    });
+  });
+
+  closeButton.addEventListener('click', closeBlueprintLightbox);
+  blueprintLightbox.addEventListener('click', (event) => {
+    if (event.target === blueprintLightbox) closeBlueprintLightbox();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && blueprintLightbox.classList.contains('active')) {
+      closeBlueprintLightbox();
+    }
+  });
+}
+
+// ---------------------------------------------------------
 // Subtle scroll reveal for sections / page headers
 // ---------------------------------------------------------
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

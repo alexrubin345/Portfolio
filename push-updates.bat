@@ -1,16 +1,24 @@
 @echo off
 setlocal enabledelayedexpansion
 
+set "GIT=C:\Program Files\Git\bin\git.exe"
+
 echo.
 echo =====================================
 echo   Portfolio Update - Git Push
 echo =====================================
 echo.
 
-cd /d "C:\Projects\Portfolio"
+cd /d "%~dp0" || goto failure
+
+if not exist "%GIT%" (
+    echo Error: Git was not found at "%GIT%".
+    goto failure
+)
 
 echo Checking for changes...
-& "C:\Program Files\Git\bin\git.exe" status
+"%GIT%" status
+if errorlevel 1 goto failure
 
 echo.
 echo =====================================
@@ -18,22 +26,23 @@ echo.
 
 set /p message="Enter your commit message: "
 
-if "!message!"=="" (
+if not defined message (
     echo Error: You must enter a commit message
-    echo Press any key to exit...
-    pause >nul
-    exit /b 1
+    goto failure
 )
 
 echo.
 echo Staging changes...
-& "C:\Program Files\Git\bin\git.exe" add .
+"%GIT%" add .
+if errorlevel 1 goto failure
 
 echo Committing changes...
-& "C:\Program Files\Git\bin\git.exe" commit -m "!message!"
+"%GIT%" commit -m "!message!"
+if errorlevel 1 goto failure
 
 echo Pushing to GitHub...
-& "C:\Program Files\Git\bin\git.exe" push
+"%GIT%" push
+if errorlevel 1 goto failure
 
 echo.
 echo =====================================
@@ -45,3 +54,11 @@ echo https://alexrubin345.github.io/Portfolio/
 echo.
 echo Press any key to exit...
 pause >nul
+exit /b 0
+
+:failure
+echo.
+echo The update did not complete. Review the message above.
+echo Press any key to exit...
+pause >nul
+exit /b 1

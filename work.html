@@ -25,32 +25,41 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 4rem 1rem 1rem;
     }
 
     .lightbox-content {
       position: relative;
-      max-width: 90%;
-      max-height: 90%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 94vw;
+      max-height: 90vh;
       overflow: auto;
     }
 
     .lightbox-content iframe,
     .lightbox-content img {
-      width: 100%;
+      width: auto;
       height: auto;
-      max-height: 85vh;
+      max-width: 94vw;
+      max-height: 90vh;
+      object-fit: contain;
     }
 
     .lightbox-close {
-      position: absolute;
-      top: 20px;
-      right: 40px;
+      position: fixed;
+      top: 12px;
+      right: 20px;
       color: white;
       font-size: 40px;
       font-weight: bold;
       cursor: pointer;
       z-index: 1001;
       transition: color 0.3s;
+      background: transparent;
+      border: 0;
+      line-height: 1;
     }
 
     .lightbox-close:hover {
@@ -309,6 +318,13 @@
       <a href="#top" class="back-to-top">Back to top ↑</a>
     </div>
   </footer>
+
+  <div class="gallery-lightbox" id="blueprintLightbox" role="dialog" aria-modal="true" aria-label="Expanded blueprint" aria-hidden="true">
+    <button class="lightbox-close" type="button" aria-label="Close expanded blueprint">&times;</button>
+    <div class="lightbox-content">
+      <img src="" alt="" id="blueprintLightboxImage">
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
