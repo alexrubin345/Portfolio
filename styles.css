@@ -380,6 +380,7 @@ body[data-page="resume"] .btn-primary:hover {
   align-items: baseline;
   gap: 12px;
 }
+.section-title { justify-content: center; }
 .section-num {
   font-family: var(--font-mono);
   font-size: 0.9rem;
@@ -394,7 +395,10 @@ body[data-page="resume"] .btn-primary:hover {
 .about-intro strong { color: var(--color-ink); }
 
 .hobbies-section { border-top: 1px solid var(--color-line); }
-.hobbies-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.hobbies-section .section-title { justify-content: center; }
+.hobbies-blurb { max-width: 800px; margin: 0 auto 28px; text-align: center; color: var(--color-ink-soft); }
+
+.hobbies-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; width: min(800px, 100%); margin-inline: auto; justify-content: center; }
 .hobby-card {
   overflow: hidden;
   background: var(--color-surface);
@@ -412,9 +416,13 @@ body[data-page="resume"] .btn-primary:hover {
   font-size: 0.8rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  padding: 0;
+  overflow: hidden;
 }
-.hobby-photo img { width: 100%; height: 220px; object-fit: cover; display: block; }
-.hobby-card-content { padding: 20px; }
+.hobby-photo img { width: 100%; height: 220px; object-fit: contain; display: block; background: var(--color-bg-alt); }
+.hobby-carousel { height: 220px; min-height: 220px; }
+.hobby-carousel .media-slide img { height: 220px; }
+.hobby-card-content { padding: 20px; text-align: center; }
 .hobby-card h3 { margin-bottom: 8px; }
 .hobby-card p { margin: 0; color: var(--color-ink-soft); }
 
@@ -973,4 +981,20 @@ body[data-page="projects"] .videos-section-fullscreen {
   .nav.is-open { display: flex; }
   .nav-toggle { display: flex; }
   .hero-video-section { min-height: 80vh; }
+}
+
+/* Hobby photo carousels */
+.hobby-photo .hobby-carousel.project-media-carousel {
+  height: 220px !important;
+  min-height: 220px !important;
+}
+.hobby-photo .hobby-carousel .media-slide,
+.hobby-photo .hobby-carousel .media-slide.is-active {
+  height: 220px;
+}
+.hobby-photo .hobby-carousel .media-slide img {
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
+  background: var(--color-bg-alt);
 }
